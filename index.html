@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴스 필터 — 텔레그램 중복 기사 필터</title>
+<meta name="description" content="텔레그램 경제 채널의 중복 기사는 빼고, 새 글만 원문 그대로 받아 보는 안드로이드 앱">
+<meta property="og:title" content="뉴스 필터 — 텔레그램 중복 기사 필터">
+<meta property="og:description" content="텔레그램 경제 채널의 중복 기사는 빼고, 새 글만 원문 그대로 받아 보세요.">
+<style>
+  :root { --blue:#2AABEE; --ink:#1C1E21; --sub:#5F6673; --line:#E5E7EB; --bg:#F3F5F8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.6;
+         font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 18px 60px; }
+  .hero { text-align:center; padding: 20px 0 8px; }
+  .icon { width:84px; height:84px; border-radius:24px; background:var(--blue); display:inline-flex;
+          align-items:center; justify-content:center; font-size:44px; box-shadow:0 6px 18px rgba(42,171,238,.35); }
+  h1 { font-size: 30px; margin: 14px 0 4px; }
+  .lead { color: var(--sub); margin: 0 0 20px; }
+  .btn { display:block; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; font-size:18px;
+         padding:16px; border-radius:16px; text-align:center; }
+  .btn:active { opacity:.85; }
+  .meta { color:var(--sub); font-size:13px; margin-top:8px; text-align:center; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; margin-top:16px; }
+  h2 { font-size: 19px; margin: 0 0 10px; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .sub { color: var(--sub); font-size: 14px; }
+  .qr { display:flex; gap:16px; align-items:center; }
+  .qr img { width:120px; height:120px; flex:none; }
+  details { border-top:1px solid var(--line); padding:12px 0; }
+  details:first-of-type { border-top:none; }
+  summary { font-weight:700; cursor:pointer; }
+  .warn { background:#FFF7E6; border-color:#F5D08A; }
+  code { background:#F3F4F6; padding:1px 6px; border-radius:6px; }
+  footer { color:var(--sub); font-size:12px; text-align:center; margin-top:28px; }
+  @media (min-width: 700px) { .mobile-only { display:none; } }
+  @media (max-width: 699px) { .desktop-only { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="icon">📰</div>
+    <h1>뉴스 필터</h1>
+    <p class="lead">텔레그램 경제 채널의 <b>중복 기사는 빼고</b>,<br>새 글만 <b>원문 그대로</b> 받아 보세요.</p>
+    <a class="btn" href="https://github.com/yong2514/newsfilter/releases/latest/download/NewsFilter.apk">앱 내려받기 (안드로이드)</a>
+    <div class="meta" id="ver">안드로이드 7.0 이상 · 무료 · 아이폰은 지원하지 않아요</div>
+  </section>
+
+  <section class="card desktop-only">
+    <div class="qr">
+      <img src="qr.svg" alt="다운로드 페이지 QR 코드">
+      <div><b>휴대폰 카메라로 찍어서 여세요</b><br><span class="sub">앱은 안드로이드 폰에서 설치해요.</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>이런 일을 해요</h2>
+    <ul>
+      <li><b>중복 기사 거르기</b> — 여러 채널이 같은 기사를 올려도 한 번만 받아요. (같은 링크·같은 제목·거의 같은 내용)</li>
+      <li><b>원문 그대로</b> — 요약하지 않고 글·사진·동영상·링크를 그대로 보내요. 출처 채널과 원문 링크도 붙어요.</li>
+      <li><b>채널 자동 인식</b> — 가입한 채널을 알아서 감시해요. 텔레그램 폴더로 골라 볼 수도 있어요.</li>
+      <li><b>업종·종목 분석</b> — 버튼 하나로 최근 24시간 채널 글에서 많이 이야기된 업종·종목을 한국/해외로 정리해 줘요.</li>
+      <li><b>휴대폰 안에서만</b> — 따로 서버가 없어요. 내 폰과 텔레그램만 연결돼요.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>설치하기</h2>
+    <ol>
+      <li>위의 <b>앱 내려받기</b>를 눌러요.</li>
+      <li>내려받은 <code>NewsFilter.apk</code>를 눌러 열어요. (알림창 또는 '내 파일 › 다운로드')</li>
+      <li>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정 › 이 출처 허용</b>을 켜고 돌아와 <b>설치</b>.</li>
+      <li>"Play 프로텍트" 경고가 나오면 <b>세부정보 › 무시하고 설치</b>. (플레이 스토어에 올리지 않은 개인 앱이라 나오는 경고예요)</li>
+    </ol>
+    <p class="sub">설치 뒤에는 인터넷 앱의 '출처를 알 수 없는 앱' 허용을 다시 꺼도 돼요.</p>
+  </section>
+
+  <section class="card">
+    <h2>처음 설정 (5분)</h2>
+    <ol>
+      <li><b>텔레그램 API 값</b> — 앱의 'my.telegram.org 열기' → 전화번호로 로그인 → <i>API development tools</i> → 아무 영어 이름으로 만들기 → <code>api_id</code>·<code>api_hash</code>를 복사해 붙여넣기</li>
+      <li><b>로그인</b> — 전화번호 → 텔레그램 앱의 'Telegram' 대화방으로 온 인증 코드</li>
+      <li><b>봇 연결</b> — '연결하고 시작'만 누르면 기사를 받을 봇이 자동으로 만들어져요.</li>
+    </ol>
+    <p class="sub">끝나면 텔레그램에 새로 생긴 봇 대화방으로 기사가 와요. 맨 위에 고정해 두면 편해요.</p>
+  </section>
+
+  <section class="card warn">
+    <h2>꺼지지 않게 (중요)</h2>
+    <ul>
+      <li>앱의 <b>'배터리 제한 풀기'</b> 버튼 → 허용</li>
+      <li>삼성 폰: 설정 › 배터리 › 백그라운드 사용 제한 › <b>절전 예외 앱</b>에 '뉴스 필터' 추가</li>
+      <li>알림창에 '뉴스 필터 작동 중'이 보이면 정상이에요. 폰을 껐다 켜도 저절로 다시 시작해요.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>안전한가요?</summary>
+      <p class="sub">앱은 내 폰과 텔레그램 서버하고만 통신해요. 로그인 정보·API 값은 이 폰의 앱 전용 공간에만 저장되고, 앱을 만든 사람을 포함해 다른 곳으로 보내지 않아요. 텔레그램 <b>설정 › 기기</b>에서 언제든 이 앱의 로그인을 끊을 수 있어요. 텔레그램 2단계 인증도 켜 두길 권해요.</p></details>
+    <details><summary>왜 API 값을 직접 넣어야 해요?</summary>
+      <p class="sub">공식 앱이 아닌 프로그램이 텔레그램에 접속하려면 텔레그램에 등록된 값이 필요해요. 각자 자기 값을 쓰면 다른 사람 때문에 막힐 일이 없어서 이렇게 했어요. 한 번만 하면 돼요.</p></details>
+    <details><summary>업데이트는 어떻게 해요?</summary>
+      <p class="sub">새 버전이 나오면 앱을 열 때 '새 버전이 나왔어요' 카드가 떠요. '업데이트'를 누르면 앱이 알아서 내려받아 설치 화면을 띄워요. 설정과 로그인은 그대로 남아요.</p></details>
+    <details><summary>아이폰에서는 안 되나요?</summary>
+      <p class="sub">아이폰은 앱이 뒤에서 텔레그램에 계속 연결해 두는 것을 허용하지 않아 만들 수 없어요.</p></details>
+    <details><summary>요금이 드나요?</summary>
+      <p class="sub">무료예요. 데이터와 배터리는 텔레그램 앱을 하나 더 켜 둔 정도로 조금 써요.</p></details>
+  </section>
+
+  <section class="card">
+    <p class="sub" style="margin:0">'업종·종목 분석'은 채널 글에서 얼마나 많이, 어떤 분위기로 언급됐는지 센 <b>참고 자료</b>예요. 투자 추천이 아니며, 투자 판단과 책임은 본인에게 있어요.</p>
+  </section>
+
+  <footer>뉴스 필터 · 개인이 만든 무료 앱이에요. 텔레그램과 관련 없는 비공식 앱이에요.</footer>
+</main>
+<script>
+  // 최신 버전 번호·크기 표시
+  fetch("https://api.github.com/repos/yong2514/newsfilter/releases/latest")
+    .then(r => r.ok ? r.json() : null)
+    .then(js => {
+      if (!js) return;
+      const a = (js.assets || []).find(x => x.name.endsWith(".apk"));
+      const mb = a ? ` · ${(a.size / 1048576).toFixed(0)}MB` : "";
+      document.getElementById("ver").textContent =
+        `최신 버전 ${js.tag_name.replace(/^v/, "")}${mb} · 안드로이드 7.0 이상 · 무료`;
+    }).catch(() => {});
+</script>
+</body>
+</html>
