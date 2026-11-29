@@ -53,7 +53,7 @@
     <div class="icon">📰</div>
     <h1>뉴스 필터</h1>
     <p class="lead">텔레그램 경제 채널의 <b>중복 기사는 빼고</b>,<br>새 글만 <b>원문 그대로</b> 받아 보세요.</p>
-    <a class="btn" href="https://github.com/yong2514/newsfilter/releases/latest/download/NewsFilter.apk">앱 내려받기 (안드로이드)</a>
+    <a class="btn" id="dl" href="https://github.com/yong2514/newsfilter/releases/latest/download/NewsFilter.apk">앱 내려받기 (안드로이드)</a>
     <div class="meta" id="ver">안드로이드 7.0 이상 · 무료 · 아이폰은 지원하지 않아요</div>
   </section>
 
@@ -148,8 +148,16 @@
     var inApp = /KAKAOTALK|Telegram|NAVER|BAND\/|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua);
     if (inApp && /Android/i.test(ua)) {
       document.getElementById("inapp").style.display = "block";
+      var page = url.replace(/^https?:\/\//, "");
       document.getElementById("openChrome").href =
-        "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+        "intent://" + page + "#Intent;scheme=https;package=com.android.chrome;" +
+        "S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+      // 앱 안의 화면에서는 내려받기 버튼도 폰의 인터넷 앱(기본 브라우저)으로 넘겨서 받게 한다
+      var apk = document.getElementById("dl").href.replace(/^https?:\/\//, "");
+      var dl = document.getElementById("dl");
+      dl.href = "intent://" + apk + "#Intent;scheme=https;action=android.intent.action.VIEW;" +
+        "category=android.intent.category.BROWSABLE;end";
+      dl.textContent = "앱 내려받기 (인터넷 앱으로 열려요)";
     }
   })();
 
